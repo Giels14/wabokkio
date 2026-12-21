@@ -3,8 +3,8 @@ title: "Paklijst vliegen met kinderen: alles voor baby, peuter en grotere kids"
 description: "De complete paklijst vliegen met kinderen: documenten, handbagage per leeftijd, snacks, babyvoeding, oordruk, kinderwagen en tips voor de reisdag."
 date: 2026-10-14
 slug: paklijst-vliegen-met-kinderen
-translationKey: packing-list-flying-with-kids
 lang: nl
+translationKey: packing-list-flying-with-kids
 hreflang:
   nl: /blog/paklijst-vliegen-met-kinderen
   en: /en/blog/packing-list-flying-with-kids

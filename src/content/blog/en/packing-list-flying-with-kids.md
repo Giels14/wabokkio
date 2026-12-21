@@ -3,8 +3,8 @@ title: "Packing list for flying with kids: babies, toddlers and older children"
 description: "The complete packing list for flying with kids: documents, hand luggage by age, snacks, baby milk rules, ear pressure, pushchairs and travel-day tips."
 date: 2026-10-14
 slug: packing-list-flying-with-kids
-translationKey: packing-list-flying-with-kids
 lang: en
+translationKey: packing-list-flying-with-kids
 hreflang:
   en: /en/blog/packing-list-flying-with-kids
   nl: /blog/paklijst-vliegen-met-kinderen
