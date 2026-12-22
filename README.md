@@ -10,10 +10,11 @@ Wabokkio B.V. · KvK 58114262 · Groot Emiclaer 157, 3822 TL Amersfoort · IATA 
 | `src/views/` | Paginasjablonen (één per paginatype, taal als prop) |
 | `src/pages/`, `src/pages/en/` | Dunne routebestanden NL (`/`) en EN (`/en/`) |
 | `src/i18n/` | `nl.ts` en `en.ts` (alle UI-teksten), `routes.ts` (URL's per taal, taalwisselaar, hreflang) |
-| `src/content/en/*.md` | Engelse teksten over ons, privacy, voorwaarden |
-| `src/content/*.md` | Teksten (over ons, privacy, voorwaarden) |
+| `public/llms.txt` | AI-zoekmachine-samenvatting op `https://wabokkio.nl/llms.txt` |
+| `src/content/en/*.md` | Engelse teksten privacy en voorwaarden |
+| `src/content/*.md` | Teksten privacy en voorwaarden |
 | `src/data/site.ts` | Bedrijfsgegevens en resortkaarten (volgorde = volgorde op site) |
-| `src/config.ts` | `SHOW_PARTNERS` (standaard `false`): strook "Onze partners" (Ratehawk, Expedia TAAP, alleen tekst) boven de footer op home |
+| `src/config.ts` | `SHOW_PARTNERS` (standaard `false`): strook "Onze partners" (Ratehawk, Expedia TAAP, alleen tekst) boven de footer op de Travel-pagina |
 | `public/wabokkio-logo-*.svg`, `favicon*` | Merkbestanden uit `/workspace/wabokkio/brand/`: `header` (header), `stacked-white` (donkere footer), `header-white` en `stacked` (reserve, mail/print). Omgezet met `python scripts/svg-text-to-paths.py <in.svg> <out.svg> wabokkio-mark-vector.svg`: tekst wordt paden (Nunito 800 / Inter 400) en de ingesloten raster-pinguïn wordt de vector-mark. Bij nieuwe logo's opnieuw draaien. |
 | `src/styles/tokens.css` | Merktokens (kleuren, fonts, radius) |
 | `public/js/form.js` | Formulierlogica (kamers, leeftijden kinderen, prefill vanuit "Vraag prijs aan") |
@@ -26,10 +27,14 @@ Er staan nergens prijzen op de site: alles is "op aanvraag" / "Vraag prijs aan".
 
 ## Talen (NL/EN)
 - Nederlands is standaard op `/`, Engels staat onder `/en/` (Astro i18n, `prefixDefaultLocale: false`). Elke pagina heeft `<html lang>`, canonical en hreflang `nl`, `en` en `x-default` (= nl).
+- Kernpagina's: `/`, `/tech/`, `/travel/`, `/treasures/`, `/over-ons/` en de Engelse tegenhangers `/en/`, `/en/tech/`, `/en/travel/`, `/en/treasures/`, `/en/about/`.
+- Het aanvraagformulier staat op `/travel/#aanvraag` en `/en/travel/#request`. Oude links naar `/#aanvraag` en `/?resort=` gaan via `public/js/legacy-form.js` door naar Travel.
+- `/travel/` en `/en/travel/` bevatten FAQPage JSON-LD.
 - Engelse teksten (definitief, van de designer) staan op deze plekken:
-  - `src/i18n/en.ts` – alle knoppen, formulier, home, foutmeldingen in de browser
+  - `src/i18n/en.ts` voor knoppen, formulier, homepage, pijlerpagina's, over ons en foutmeldingen in de browser
   - `src/data/site.ts` – de `en:`-velden van de resortkaarten
-  - `src/content/en/about.md`, `privacy.md`, `terms.md`
+  - `src/data/faq.ts` voor de Travel-FAQ en FAQPage JSON-LD
+  - `src/content/en/privacy.md`, `terms.md`
   - `functions/api/aanvraag.ts` – Engelse foutmeldingen en bevestigingsmail (zoek op `en ?`)
 - Engelse privacy en voorwaarden tonen bovenaan: "This is a translation. In case of differences, the Dutch version prevails." met een link naar de Nederlandse pagina.
 - Het formulier stuurt `taal` mee; de function antwoordt in die taal, stuurt de bevestiging in die taal en zet `[EN]` in het onderwerp van de notificatie. De taal wordt in D1 opgeslagen (kolom `taal`).
@@ -148,7 +153,7 @@ NL-overzicht op `/blog/`, EN op `/en/blog/`. Posts staan als markdown in een con
    ```
 
    In plaats van `translationKey` mag ook een `hreflang:`-blok met `nl:`/`en:`-paden (zoals in de aangeleverde bestanden).
-3. De eerste `# Kop` in de tekst wordt weggelaten (de titel komt uit de frontmatter). Links naar `/aanvraag` en `/en/request` worden automatisch `/#aanvraag` en `/en/#aanvraag`. Onderaan elke post staat al een knop naar het aanvraagformulier.
+3. De eerste `# Kop` in de tekst wordt weggelaten (de titel komt uit de frontmatter). Links naar `/aanvraag` en `/en/request` worden automatisch `/travel/#aanvraag` en `/en/travel/#request`. Onderaan elke post staat al een knop naar het aanvraagformulier.
 4. Optionele printversie: zet een bestand met **dezelfde bestandsnaam** in `src/content/blog-print/nl/` of `src/content/blog-print/en/` (frontmatter minimaal `title` en `lang`). Dan verschijnt er een knop "Printversie" en een pagina `/blog/<slug>/print/` (noindex, print-CSS op A4).
 5. Commit en push naar `main`; GitHub Actions bouwt en deployt. Overzicht, sitemap (`/sitemap.xml`), hreflang en Article-JSON-LD gaan vanzelf.
 

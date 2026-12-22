@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { company as c } from '../data/site';
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).about;
+---
+<Base lang={lang} page="about" title={d.title} description={d.description} exactTitle ogTitle={d.ogTitle} ogDescription={d.ogDescription}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h1>{d.heading}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+  <section class="section"><div class="wrap prose">
+    <h2>{d.peopleTitle}</h2>
+    <p>{d.people}</p>
+    <h2>{d.detailsTitle}</h2>
+    <table class="credits company-table">
+      <tbody>
+        <tr><th>{d.labels.name}</th><td>{c.name}</td></tr>
+        <tr><th>{d.labels.founder}</th><td>{d.founder}</td></tr>
+        <tr><th>{d.labels.address}</th><td>{d.address}</td></tr>
+        <tr><th>{d.labels.kvk}</th><td>{c.kvk}</td></tr>
+        <tr><th>{d.labels.iata}</th><td>{d.iata}</td></tr>
+        <tr><th>{d.labels.email}</th><td><a href={`mailto:${c.email}`}>{c.email}</a></td></tr>
+        <tr><th>{d.labels.phone}</th><td><a href={`tel:${c.phoneHref}`}>{c.phone}</a></td></tr>
+        <tr><th>{d.labels.website}</th><td>{d.website}</td></tr>
+      </tbody>
+    </table>
+    <h2>{d.contactTitle}</h2>
+    <p>{d.contact}</p>
+  </div></section>
+</Base>

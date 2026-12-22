@@ -1,5 +1,5 @@
 (function () {
-  var form = document.getElementById('aanvraag');
+  var form = document.getElementById('aanvraag') || document.getElementById('request');
   if (!form) return;
   var T = JSON.parse(form.getAttribute('data-i18n') || '{}');
   var roomsEl = document.getElementById('rooms');
@@ -73,8 +73,10 @@
   var q = new URLSearchParams(location.search).get('resort');
   if (q) form.bestemming.value = q.slice(0, 200);
   document.querySelectorAll('a.prefill').forEach(function (a) {
-    if (location.pathname !== T.home) return; // op andere pagina's gewoon naar / navigeren
-    a.addEventListener('click', function (e) { e.preventDefault(); prefill(a.getAttribute('data-resort')); history.replaceState(null, '', T.home + '?resort=' + encodeURIComponent(a.getAttribute('data-resort')) + '#aanvraag'); });
+    var here = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+    var formPath = T.formPage.endsWith('/') ? T.formPage : T.formPage + '/';
+    if (here !== formPath) return; // op andere pagina's gewoon naar Travel navigeren
+    a.addEventListener('click', function (e) { e.preventDefault(); prefill(a.getAttribute('data-resort')); history.replaceState(null, '', T.formPage + '?resort=' + encodeURIComponent(a.getAttribute('data-resort')) + '#' + T.formHash); });
   });
 
   // Min-datum

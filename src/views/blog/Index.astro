@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t, r, type Lang } from '../../i18n';
+import { t, formHref, type Lang } from '../../i18n';
 import { getPosts, postUrl, formatDate, isoDate } from '../../lib/blog';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
@@ -22,6 +22,6 @@ const posts = await getPosts(lang);
         </li>
       ))}
     </ul>
-    <p class="center"><a class="btn btn-primary" href={`${r('home', lang)}#aanvraag`}>{d.blog.cta}</a></p>
+    <p class="center"><a class="btn btn-primary" href={formHref(lang)}>{d.blog.cta}</a></p>
   </div></section>
 </Base>

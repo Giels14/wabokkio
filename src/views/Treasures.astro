@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).treasures;
+---
+<Base lang={lang} page="treasures" title={d.title} description={d.description} exactTitle ogTitle={d.ogTitle} ogDescription={d.ogDescription}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h1>{d.heading}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+  <section class="section"><div class="wrap prose">
+    <h2>{d.wineTitle}</h2>
+    <p>{d.wine}</p>
+    <h2>{d.auctionsTitle}</h2>
+    <p>{d.auctions}</p>
+    <h2>{d.partnerTitle}</h2>
+    <p>{d.partner}</p>
+  </div></section>
+</Base>

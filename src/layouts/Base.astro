@@ -5,11 +5,11 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { t, routes, type Lang, type PageKey } from '../i18n';
-interface Props { title?: string; description?: string; lang: Lang; page: PageKey; alternates?: Partial<Record<Lang, string>>; noindex?: boolean; ogType?: string }
-const { title, description, lang, page, alternates, noindex = false, ogType = 'website' } = Astro.props;
+interface Props { title?: string; description?: string; lang: Lang; page: PageKey; alternates?: Partial<Record<Lang, string>>; noindex?: boolean; ogType?: string; exactTitle?: boolean; ogTitle?: string; ogDescription?: string }
+const { title, description, lang, page, alternates, noindex = false, ogType = 'website', exactTitle = false, ogTitle, ogDescription } = Astro.props;
 const d = t(lang);
 const desc = description ?? d.meta.description;
-const fullTitle = title ? `${title} · Wabokkio` : d.meta.siteTitle;
+const fullTitle = exactTitle && title ? title : title ? `${title} · Wabokkio` : d.meta.siteTitle;
 const abs = (p: string) => new URL(p, Astro.site).toString();
 // alternates (bv. blogposts) gaat voor de vaste route; ontbreekt een vertaling, dan alleen de eigen taal
 const alt: Partial<Record<Lang, string>> | null = alternates ?? (page !== 'notFound' ? routes[page] : null);
@@ -30,8 +30,8 @@ const alt: Partial<Record<Lang, string>> | null = alternates ?? (page !== 'notFo
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={desc} />
+    <meta property="og:title" content={ogTitle ?? fullTitle} />
+    <meta property="og:description" content={ogDescription ?? desc} />
     <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'en_GB'} />
     <meta property="og:type" content={ogType} />
     {alt?.[lang] && <meta property="og:url" content={abs(alt[lang]!)} />}

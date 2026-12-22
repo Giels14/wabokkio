@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { t, r, type Lang } from '../../i18n';
+import { t, r, formHref, type Lang } from '../../i18n';
 import { getPosts, postUrl, printUrl, findTranslation, formatDate, isoDate, type Post } from '../../lib/blog';
 import { company } from '../../data/site';
 const { post, hasPrint } = Astro.props as { post: Post; hasPrint: boolean };
@@ -40,6 +40,6 @@ const jsonLd = {
   <section class="section post-cta no-print"><div class="wrap center">
     <h2>{d.blog.ctaTitle}</h2>
     <p class="section-lead">{d.blog.ctaText}</p>
-    <a class="btn btn-primary" href={`${r('home', lang)}#aanvraag`}>{d.blog.cta}</a>
+    <a class="btn btn-primary" href={formHref(lang)}>{d.blog.cta}</a>
   </div></section>
 </Base>

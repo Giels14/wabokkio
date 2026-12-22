@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import ResortCard from '../components/ResortCard.astro';
+import { resorts } from '../data/site';
+import { travelFaq, travelFaqJsonLd } from '../data/faq';
+import { photo } from '../data/photos';
+import { SHOW_PARTNERS } from '../config';
+import { t, r, formHash, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const copy = d.travel;
+const hero = photo('hero');
+const faq = travelFaq[lang];
+const jsonLd = travelFaqJsonLd(lang);
+---
+<Base lang={lang} page="travel" title={copy.title} description={copy.description} exactTitle ogTitle={copy.ogTitle} ogDescription={copy.ogDescription}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  <section class={`hero${hero ? ' has-photo' : ''}`}>
+    {hero && <Image src={hero} alt={d.hero.imageAlt} widths={[800, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-photo" />}
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.heading}</h1>
+        <p class="lead">{copy.lead}</p>
+        <p class="hero-actions"><a class="btn btn-primary" href={`#${formHash(lang)}`}>{copy.cta}</a></p>
+      </div>
+      <EnquiryForm lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose-wide">
+      <h2>{copy.audienceTitle}</h2>
+      <p class="section-lead">{copy.audience}</p>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="wrap">
+      <h2>{copy.resortsTitle}</h2>
+      <p class="section-lead">{copy.resorts}</p>
+      <div class="cards">{resorts.map((x) => <ResortCard r={x} lang={lang} />)}</div>
+      <p class="center"><a class="btn btn-ghost" href={r('destinations', lang)}>{d.resorts.all}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose-wide">
+      <h2>{copy.howTitle}</h2>
+      <p class="section-lead">{copy.how}</p>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="wrap prose-wide">
+      <h2>{copy.faqTitle}</h2>
+      <div class="faq">
+        {faq.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id={`${formHash(lang)}-contact`}>
+    <div class="wrap prose-wide">
+      <h2>{copy.requestTitle}</h2>
+      <p class="section-lead">{copy.request}</p>
+    </div>
+  </section>
+
+  {SHOW_PARTNERS && <section class="partners" aria-label={d.partners}>
+    <div class="wrap partners-inner"><span class="partners-label">{d.partners}</span><span>Ratehawk</span><span>Expedia TAAP</span></div>
+  </section>}
+</Base>

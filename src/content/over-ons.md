@@ -1,9 +1,22 @@
-# Over ons
+# Over Wabokkio B.V.
 
-Wij zijn Giels en Marjanne. Samen reisden we door meer dan zestig landen, en toen onze dochters kwamen zijn we blijven reizen. Alleen werd het boeken een stuk ingewikkelder: welke kamer past bij twee volwassenen en twee kleintjes, is er een kinderclub voor peuters, staat er een babybedje klaar, en hoe lang is de transfer met een slapende tweejarige op schoot?
+Wabokkio B.V. is de investeringsmaatschappij van Giels Brouwer, gevestigd in Amersfoort. Wij combineren drie pijlers die dicht bij ons eigen leven staan: Tech, Travel en Treasures.
 
-Steeds vaker vroegen vrienden ons om tips. Wij vinden dat uitzoeken het leukste deel van de reis. We kijken eindeloos vlogs, vergelijken resorts en weten precies waar je als gezin wél en niet op moet letten. Daarom hebben we er Wabokkio van gemaakt.
+## De mensen achter Wabokkio
 
-Bij Wabokkio zoeken wij de familiekamer die bij jullie gezin past, tegen tarieven die we als geregistreerd reisagent (IATA TIDS 96223061) kunnen krijgen. Je vertelt ons wie er meegaat en wat jullie zoeken, en wij komen met een persoonlijk voorstel. Zelf getest waar het kan, met eerlijk advies.
+Giels Brouwer studeerde aan de Universiteit Twente en bouwde als ondernemer datagedreven bedrijven op, te beginnen met SciSports en BallJames in het internationale voetbal en daarna Akela Hub met producten als Replicruit, Leadlister en Alumniscan. Samen met Marjanne runt hij Wabokkio Travel. Met meer dan zestig bezochte landen op de teller en twee reizende dochters weten zij uit eigen ervaring waar een goed verblijf aan voldoet. Die combinatie van ondernemerschap, data-discipline en persoonlijke aandacht typeert heel Wabokkio.
 
-Giels en Marjanne
+## Bedrijfs- en contactgegevens
+
+- Statutaire naam: Wabokkio B.V.
+- Oprichter: Giels Brouwer
+- Bezoek- en postadres: Groot Emiclaer 157, 3822 TL Amersfoort
+- KvK-nummer: 58114262
+- Reisbureau-registratie: IATA TIDS 96223061
+- E-mail: travel@wabokkio.nl
+- Telefoon: +31 6 43779858
+- Website: https://www.wabokkio.nl
+
+## Neem direct contact op
+
+Wil je een reisvoorstel aanvragen, een tech-investering bespreken of een voorstel delen binnen Treasures? Stuur een mail naar travel@wabokkio.nl of bel +31 6 43779858. Voor reisaanvragen ontvang je binnen 5 werkdagen een persoonlijk voorstel.
