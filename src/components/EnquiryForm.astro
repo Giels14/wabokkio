@@ -1,12 +1,13 @@
 ---
 import { resorts } from '../data/site';
-import { t, r, type Lang } from '../i18n';
+import { t, r, formHash, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const f = t(lang).form;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
-const jsText = JSON.stringify({ room: f.room, removeRoom: f.removeRoom, childAge: f.childAge, choose: f.choose, baby: f.baby, years: f.years, sending: f.sending, errDates: f.errDates, errGeneric: f.errGeneric, errNetwork: f.errNetwork, thanks: r('thanks', lang), home: r('home', lang) });
+const hash = formHash(lang);
+const jsText = JSON.stringify({ room: f.room, removeRoom: f.removeRoom, childAge: f.childAge, choose: f.choose, baby: f.baby, years: f.years, sending: f.sending, errDates: f.errDates, errGeneric: f.errGeneric, errNetwork: f.errNetwork, thanks: r('thanks', lang), formPage: r('travel', lang), formHash: hash });
 ---
-<form id="aanvraag" class="enquiry" method="post" action="/api/aanvraag" novalidate data-i18n={jsText}>
+<form id={hash} class="enquiry" method="post" action="/api/aanvraag" novalidate data-i18n={jsText}>
   <h2 class="enquiry-title">{f.title}</h2>
   <input type="hidden" name="taal" value={lang} />
   <div class="grid-3">

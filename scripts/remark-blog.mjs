@@ -1,7 +1,7 @@
 // Remark-plugin voor blogmarkdown:
 // - haalt de eerste H1 weg (de paginatitel komt uit de frontmatter)
 // - zet placeholder-links naar het aanvraagformulier om naar de echte URL's
-const FORM = { '/aanvraag': '/#aanvraag', '/aanvraag/': '/#aanvraag', '/en/request': '/en/#aanvraag', '/en/request/': '/en/#aanvraag' };
+const FORM = { '/aanvraag': '/travel/#aanvraag', '/aanvraag/': '/travel/#aanvraag', '/en/request': '/en/travel/#request', '/en/request/': '/en/travel/#request' };
 function walk(node, fn) { fn(node); (node.children || []).forEach((c) => walk(c, fn)); }
 export default function remarkBlog() {
   return (tree, file) => {

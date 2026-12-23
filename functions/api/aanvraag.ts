@@ -99,7 +99,7 @@ function respond(req: Request, status: number, body: { ok: boolean; error?: stri
   const wantsJson = (req.headers.get('Accept') || '').includes('application/json');
   if (wantsJson) return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
   if (body.ok) return Response.redirect(new URL(lang === 'en' ? '/en/thank-you/' : '/bedankt/', req.url).toString(), 303);
-  return new Response(`<!doctype html><meta charset="utf-8"><title>${lang === 'en' ? 'Error' : 'Fout'}</title><p>${esc(body.error || (lang === 'en' ? 'Something went wrong.' : 'Er ging iets mis.'))}</p><p><a href="${lang === 'en' ? '/en/' : '/'}#aanvraag">${lang === 'en' ? 'Back' : 'Terug'}</a></p>`,
+  return new Response(`<!doctype html><meta charset="utf-8"><title>${lang === 'en' ? 'Error' : 'Fout'}</title><p>${esc(body.error || (lang === 'en' ? 'Something went wrong.' : 'Er ging iets mis.'))}</p><p><a href="${lang === 'en' ? '/en/travel/#request' : '/travel/#aanvraag'}">${lang === 'en' ? 'Back' : 'Terug'}</a></p>`,
     { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 

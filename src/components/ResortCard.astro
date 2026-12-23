@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { destinationPhotos, type Resort } from '../data/site';
 import { photo } from '../data/photos';
-import { t, r, type Lang } from '../i18n';
+import { t, r, formHash, type Lang } from '../i18n';
 const { r: resort, lang } = Astro.props as { r: Resort; lang: Lang };
 const d = t(lang);
 // 1) eigen resortfoto (resorts/<slug>) 2) algemene bestemmingsfoto (destinations/<dest>) 3) gradient
@@ -25,6 +25,6 @@ const alt = own
     <p class="card-place">{resort.place[lang]}</p>
     <p>{resort.tagline[lang]}</p>
     <ul class="tags">{resort.tags.map((tg) => <li>{tg[lang]}</li>)}</ul>
-    <a class="btn btn-secondary prefill" href={`${r('home', lang)}?resort=${encodeURIComponent(resort.name)}#aanvraag`} data-resort={resort.name}>{d.resorts.ask}</a>
+    <a class="btn btn-secondary prefill" href={`${r('travel', lang)}?resort=${encodeURIComponent(resort.name)}#${formHash(lang)}`} data-resort={resort.name}>{d.resorts.ask}</a>
   </div>
 </article>

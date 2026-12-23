@@ -1,61 +1,67 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
-import ResortCard from '../components/ResortCard.astro';
-import { resorts, company } from '../data/site';
 import { photo } from '../data/photos';
-import { SHOW_PARTNERS } from '../config';
 import { t, r, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const hero = photo('hero');
-const feature = photo('feature');
 ---
-<Base lang={lang} page="home">
+<Base lang={lang} page="home" title={d.meta.siteTitle} description={d.meta.description} exactTitle ogTitle={d.meta.ogTitle} ogDescription={d.meta.ogDescription}>
+  <script is:inline src="/js/legacy-form.js"></script>
   <section class={`hero${hero ? ' has-photo' : ''}`}>
     {hero && <Image src={hero} alt={d.hero.imageAlt} widths={[800, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-photo" />}
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">{d.hero.eyebrow}</p>
-        <h1>{d.hero.title}</h1>
-        <p class="lead">{d.hero.lead}</p>
-      </div>
-      <EnquiryForm lang={lang} />
-    </div>
-  </section>
-
-  <section class="trust" aria-label={d.trust.aria}>
-    <div class="wrap trust-inner">
-      <span>✓ {d.trust.iata} {company.iata}</span>
-      <span>✓ {d.trust.quote}</span>
-      <span>✓ {d.trust.fee}</span>
-      <span>✓ {d.trust.advice}</span>
+    <div class="wrap hero-copy-only">
+      <p class="eyebrow">{d.hero.eyebrow}</p>
+      <h1>{d.hero.title}</h1>
+      <p class="lead">{d.hero.lead}</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href={`#${d.home.pillarsId}`}>{d.hero.ctaPillars}</a>
+        <a class="btn btn-ghost" href={r('about', lang)}>{d.hero.ctaContact}</a>
+      </p>
     </div>
   </section>
 
   <section class="section">
+    <div class="wrap prose-wide">
+      <h2>{d.home.introTitle}</h2>
+      <p class="section-lead">{d.home.intro}</p>
+    </div>
+  </section>
+
+  <section class="section how" id={d.home.pillarsId}>
     <div class="wrap">
-      <h2>{d.resorts.title}</h2>
-      <p class="section-lead">{d.resorts.lead}</p>
-      <div class="cards">{resorts.slice(0, 6).map((x) => <ResortCard r={x} lang={lang} />)}</div>
-      <p class="center"><a class="btn btn-ghost" href={r('destinations', lang)}>{d.resorts.all}</a></p>
-    </div>
-  </section>
-
-  <section class="section how">
-    <div class={`wrap${feature ? ' how-grid' : ''}`}>
-      <div>
-        <h2>{d.how.title}</h2>
-        <ol class="steps">
-          {d.how.steps.map(([h, p], i) => <li><span class="step-n">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
-        </ol>
+      <h2>{d.home.pillarsTitle}</h2>
+      <div class="pillar-grid">
+        <article class="card pillar-card">
+          <div class="card-body">
+            <h3>{d.home.techTitle}</h3>
+            <p>{d.home.tech}</p>
+            <a class="btn btn-secondary" href={r('tech', lang)}>{d.home.techCta}</a>
+          </div>
+        </article>
+        <article class="card pillar-card">
+          <div class="card-body">
+            <h3>{d.home.travelTitle}</h3>
+            <p>{d.home.travel}</p>
+            <a class="btn btn-secondary" href={r('travel', lang)}>{d.home.travelCta}</a>
+          </div>
+        </article>
+        <article class="card pillar-card">
+          <div class="card-body">
+            <h3>{d.home.treasuresTitle}</h3>
+            <p>{d.home.treasures}</p>
+            <a class="btn btn-secondary" href={r('treasures', lang)}>{d.home.treasuresCta}</a>
+          </div>
+        </article>
       </div>
-      {feature && <Image src={feature} alt={d.hero.featureAlt} widths={[500, 1000]} sizes="(max-width: 960px) 100vw, 480px" loading="lazy" class="feature-photo" />}
     </div>
   </section>
 
-  {SHOW_PARTNERS && <section class="partners" aria-label={d.partners}>
-    <div class="wrap partners-inner"><span class="partners-label">{d.partners}</span><span>Ratehawk</span><span>Expedia TAAP</span></div>
-  </section>}
+  <section class="section">
+    <div class="wrap prose-wide">
+      <h2>{d.home.contactTitle}</h2>
+      <p class="section-lead">{d.home.contact}</p>
+    </div>
+  </section>
 </Base>
